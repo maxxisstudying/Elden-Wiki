@@ -1,0 +1,355 @@
+
+@font-face {
+    font-family:'Mantinia';
+    src: url(../Fonts/Mantinia\ Regular.otf);
+    font-family: 'DSouls';
+    src: url('../Fonts/soulsfont.ttf');
+}
+
+:root {
+    --accent-Gold: #d4af37;      
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --bg-overlay: rgba(10, 8, 0, 0.95); 
+}
+
+.nav-links a.active-link {
+    color: var(--accent-Gold);
+    position: relative;
+    padding-bottom: 4px; 
+}
+
+.nav-links a.active-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%); 
+    width: 60%;                
+    height: 2px;
+    background-color: var(--accent-Gold);
+    box-shadow: 0 0 8px var(--accent-Gold); 
+    border-radius: 2px;
+}
+
+.login-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid var(--accent-Gold);
+    padding: 8px 20px;
+    font-family: 'Mantinia', serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.login-btn:hover {
+    background-color: var(--accent-godrick);
+    color: #000;
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+.section-divider {
+    height: 1px;
+    width: 60%;
+    max-width: 800px;
+    margin: 100px auto; 
+    background: linear-gradient(to right, transparent, rgba(255, 234, 0, 0.6), transparent);
+    position: relative;
+}
+
+/* --- SOCIALS --- */
+.social-container {
+    position: fixed;
+    bottom: 45px;   
+    right: 75px;    
+    z-index: 1001;  
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    
+    background: transparent;
+}
+
+.social-container p {
+    margin: 0 0 10px 0;
+    font-family: 'DSouls', serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--accent-Gold);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    text-align: left; 
+}
+
+.logos {
+    display: flex;
+    gap: 18px;
+    justify-content: flex-start; 
+}
+
+.logos img {
+    width: 30px;  
+    height: 30px;
+    filter: sepia(1) saturate(5) hue-rotate(10deg); 
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logos img:hover {
+    filter: sepia(1) saturate(8) hue-rotate(10deg) brightness(1.2);
+    transform: translateY(-5px);
+}
+
+/* --- MAIN CONTAINER FIX --- */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 5%;
+    padding-top: 100px; 
+}
+
+/* --- GLOBAL FONT UPDATE --- */
+body {
+    background-color: #0b0b0b;
+    background-image: 
+        linear-gradient(to bottom, rgba(11, 11, 11, 1) 0%, rgba(11, 11, 11, 0) 50%),
+        linear-gradient(to right, #0b0b0b 20%, rgba(11, 11, 11, 0) 80%),
+        url('../images/RoundTable\ B&W.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: right center;
+    background-size: auto 100%;
+    color: #d4af37;
+    margin: 0;
+    font-family: 'DSouls', serif; 
+}
+
+.nav-title, .section-title {
+    font-family: 'Mantinia', serif;
+}
+
+.nav-links a, .login-btn {
+    font-family: 'Mantinia', serif;
+}
+
+/* --- BOSS CARD TEXT --- */
+.boss-info {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0px 0px 10px rgba(0, 0, 0, 0.5);
+    -webkit-font-smoothing: antialiased;
+    font-family: 'DSouls', serif; 
+}
+
+.boss-info h2 {
+    font-family: 'DSouls', serif;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    color: #d4af37;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-family: 'DSouls', serif;
+    text-shadow: 0px 0px 8px rgba(212, 175, 55, 0.3), 1px 1px 3px #000;
+    font-style: italic;
+    color: #a3a3a3;
+    font-size: 0.95rem;
+}
+
+.boss-info p {
+    font-family: 'DSouls', serif;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+    line-height: 1.4;
+}
+
+/* --- TOP BAR & LOGIN --- */
+.top-bar {
+    width: 100%;
+    height: 65px;
+    background-color: rgba(5, 5, 0, 0.98);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0; left: 0; z-index: 1000;
+    border-bottom: 2px solid var(--accent-Gold);
+}
+
+.login-btn:hover {
+    background-color: var(--accent-Gold);
+    color: #000;
+    box-shadow: 0 0 15px var(--gold-glow); /* Changed to use your root variable */
+}
+
+.top-bar {
+    width: 100%;
+    height: 65px;
+    background-color: rgba(5, 5, 0, 0.98);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0; left: 0; z-index: 1000;
+    border-bottom: 2px solid var(--accent-Gold);
+}
+
+.nav-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 40px;
+    align-items: center;
+}
+
+.logo-group { display: flex; align-items: center; gap: 15px; }
+.nav-logo { height: 70px; width: auto; filter: drop-shadow(0 0 8px var(--accent-Gold)); }
+.nav-title { font-family: 'Mantinia'; color: #fff; letter-spacing: 3px; font-size: 1.3rem; }
+
+/* --- TOP BAR NAVIGATION --- */
+.nav-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 'LibreBasker';
+}
+
+.nav-links a {
+    font-family: 'Mantinia', serif; 
+    text-decoration: none;
+    color: #f0e6d2;
+    margin-left: 25px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.boss-link {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+    width: 100%;
+}
+
+.boss-card {
+    max-width: 420px; 
+    min-width: 300px;
+    padding: 4px 15px;
+    display: block;
+    border-left: 4px solid var(--accent-Gold);
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                box-shadow 0.4s ease;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.boss-card:hover {
+    transform: scale(1.05); 
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5), 
+                0 0 12px rgba(212, 175, 55, 0.2);
+}
+
+.boss-info h2 {
+    font-family: 'DSouls', serif;
+    font-size: 1.4rem; 
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.tagline {
+    font-family: 'DSouls', serif;
+    font-size: 0.85rem; 
+    margin-bottom: 4px;
+}
+
+.boss-info p:not(.tagline) {
+    font-family: 'DSouls', serif;
+    font-size: 0.8rem; 
+    line-height: 1.3;
+    color: #bcbcbc;
+}
+
+main {
+    padding-top: 90px;
+    padding-left: 6%;
+}
+
+.section-title{
+    font-family: Mantinia;
+}
+
+.site-footer {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 50px;
+    margin-bottom: 100px;
+    padding-bottom: 20px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.site-footer:hover {
+    opacity: 1;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 20px;
+}
+
+.source-text {
+    font-family: 'Mantinia', serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-Gold);
+    margin: 0;
+}
+
+.copyright {
+    font-family: 'Georgia', serif;
+    font-size: 0.7rem;
+    color: #888;
+    margin: 0;
+}
+
+.footer-decoration {
+    width: 370px;
+    height: 1px;
+    background: var(--accent-Gold);
+    margin-top: 15px;
+    box-shadow: 0 0 5px var(--accent-Gold);
+}
+
+.card-godrick:hover  { border-left-color: #ffd700; box-shadow: 15px 0 30px rgba(255, 215, 0, 0.25); }
+.card-rennala:hover  { border-left-color: #4da6ff; box-shadow: 15px 0 30px rgba(77, 166, 255, 0.25); }
+.card-radahn:hover   { border-left-color: #9d4eff; box-shadow: 15px 0 30px rgba(157, 78, 255, 0.25); }
+.card-rykard:hover   { border-left-color: #ff4500; box-shadow: 15px 0 30px rgba(255, 69, 0, 0.25); }
+.card-morgott:hover  { border-left-color: #e6cc80; box-shadow: 15px 0 30px rgba(230, 204, 128, 0.25); }
+.card-mohg:hover     { border-left-color: #8b0000; box-shadow: 15px 0 30px rgba(139, 0, 0, 0.25); }
+.card-malenia:hover  { border-left-color: #ae3b21; box-shadow: 15px 0 30px rgba(174, 59, 33, 0.25); }
+
+.card-godrick:hover h2 { color: #ffd700; }
+.card-rennala:hover h2 { color: #4da6ff; }
+.card-radahn:hover h2  { color: #b380ff; }
+.card-rykard:hover h2  { color: #ff6347; }
+.card-morgott:hover h2 { color: #fff; }
+.card-mohg:hover h2    { color: #ff0000; }
+.card-malenia:hover h2 { color: #ff7f50; }

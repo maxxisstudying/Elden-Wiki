@@ -1,0 +1,119 @@
+/* Container for the menu buttons */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.main-wiki-header {
+    
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Horizontal center */
+    justify-content: center; /* Vertical center */
+    height: 300px;           /* Adjust height as needed */
+    width: 100%;             /* Takes up the full width to allow centering */
+}
+.main-wiki-header h1 {
+    color: #d4af37;
+    font-size: 3.5rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    
+    /* The "Pop" Shadow: Sharp black outline + soft gold glow */
+    text-shadow: 2px 2px 4px #000, 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.main-wiki-header p {
+    color: #d4af37;
+    font-size: 1.45rem;
+    font-style: italic;
+    margin-top: 10px;
+    
+    /* Simple shadow for the subtitle */
+    text-shadow: 2px 2px 4px #000;
+}
+
+/* Designing the Link Buttons */
+.menu-button {
+    text-decoration: none; /* Removes the blue underline */
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid #d4af37;
+    width: 400px;
+    padding: 20px;
+    margin: 10px;
+    text-align: center;
+    color: #d4af37;
+    transition: 0.3s;
+}
+
+.menu-button:hover {
+    background: #d4af37;
+    color: #000;
+    transform: scale(1.05); /* Reuse that "Dock" effect! */
+}
+
+/* Style for the "Coming Soon" buttons */
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #555;
+}
+
+body {
+    background-color: #0b0b0b; /* The fallback dark color */
+
+    background-image: 
+        /* 1. The Vignette: Transparent in the middle, solid black at the edges */
+        radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(11, 11, 11, 1) 95%),
+        /* 2. Your Boss/RoundTable artwork */
+        url('../images/EldenRing_Wp.jpg');
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center; /* Center the image since the vignette is centered */
+    background-size: cover;      /* Fills the whole screen */
+
+    color: #d4af37;
+    margin: 0;
+    font-family: 'Georgia', serif;
+}
+
+.social-container {
+    position: fixed;
+    bottom: 95px;
+    right: 115px;
+    text-align: right;
+    z-index: 1000;
+}
+
+.social-container p {
+    color: #d4af37;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.logos {
+    display: flex;
+    gap: 15px; /* Space between icons */
+    justify-content: flex-end;
+}
+
+.logos img {
+    width: 30px;  /* Size of your icons */
+    height: 30px;
+    filter: sepia(1) saturate(5) hue-rotate(10deg); /* Makes standard icons look "Gold" */
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logos img:hover {
+    transform: scale(1.2);
+    filter: brightness(1.5) drop-shadow(0 0 5px #d4af37); /* Glowing effect */
+}

@@ -1,0 +1,314 @@
+/* --- COLOR PALETTE --- */
+:root {
+    --accent-radahn: #ff8800;
+    --gravity-purple: #4b0082;
+    --glow-color: rgba(255, 145, 0, 0.4);
+    --bg-overlay: rgba(10, 2, 2, 0.92);
+}
+
+.nav-links a.active-link {
+    color: var(--accent-radahn);
+    position: relative;
+    padding-bottom: 4px; 
+}
+
+.nav-links a.active-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%); 
+    width: 60%;                
+    height: 2px;
+    background-color: var(--accent-radahn);
+    box-shadow: 0 0 8px var(--accent-radahn); 
+    border-radius: 2px;
+}
+
+@font-face {
+    font-family: 'Mantinia';
+    font-family: 'LibreBasker';
+    font-family: 'DSouls';
+    src: url('../Fonts/Mantinia Regular.otf') format('opentype');
+    src: url('../Fonts/LibreBasker.ttf');
+    src: url('../Fonts/soulsfont.ttf')
+}
+
+/* --- GENERAL SETUP --- */
+.boss-page {
+    background-color: #0e051a;
+    background-image: 
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        linear-gradient(to bottom, #000 0%, transparent 80%),
+        url('../images/Radahn-Bg.webp');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    color: #ffd1d1;
+    margin: 0;
+    font-family: 'Mantinia', 'Georgia', serif; 
+}
+
+.boss-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    margin-top: 60px;
+}
+
+/* --- THE BOSS PROFILE --- */
+.boss-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120px 0 80px;
+    text-align: center;
+}
+
+.boss-portrait {
+    max-width: 450px;
+    height: auto;
+    margin-bottom: 40px;
+    filter: saturate(1.2) brightness(0.9) contrast(1.1) drop-shadow(0 0 30px var(--gravity-purple));
+    transition: all 0.8s ease;
+}
+
+.boss-portrait:hover {
+    filter: saturate(1.5) brightness(1.1) drop-shadow(0 0 50px var(--accent-radahn));
+    transform: scale(1.02);
+}
+
+.floating-title h1 {
+    font-family: 'DSouls', serif; 
+    font-weight: 300;
+    font-size: 3.8rem;
+    letter-spacing: 14px;
+    color: var(--accent-radahn);
+    text-shadow: 0 0 20px rgba(170, 0, 255, 0.5), 2px 2px 4px #000;
+}
+
+.boss-subtitle {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #9f80b0;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+}
+
+/* --- LAYOUT SECTIONS --- */
+.full-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 120px;
+    padding: 0 10%;
+    font-family: 'DSouls';
+}
+
+.column-image img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(128, 0, 255, 0.2);
+}
+
+.column-text {
+    max-width: 850px;
+    text-align: center;
+    background: rgba(15, 5, 30, 0.7);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(111, 0, 255, 0.15);
+}
+
+.split-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 120px;
+}
+
+.row-image-sword img {
+    width: 60%;
+    margin-left: 20%;
+    filter: drop-shadow(0 0 15px rgba(0,0,0,0.8));
+}
+
+.row-text {
+    flex: 1.2;
+    background: rgba(18, 5, 30, 0.7);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    border-left: 4px solid var(--accent-radahn);
+    font-family: 'DSouls';
+}
+
+/* --- THE SHARD MONOLITH --- */
+.shard-monolith {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px;
+    background: radial-gradient(circle, rgba(5, 0, 8, 0.08) 0%, transparent 70%);
+}
+
+.shard-glow-container {
+    position: relative;
+    margin-bottom: 50px;
+    width: 450px;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rune-aura {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    z-index: 1;
+    background: rgba(140, 0, 255, 0.03);
+    backdrop-filter: blur(8px) saturate(120%);
+    border: 1px solid rgba(179, 0, 255, 0.25);
+    border-radius: 12px;
+}
+
+.rune-image {
+    width: 320px;
+    z-index: 2;
+    filter: drop-shadow(0 0 20px var(--accent-radahn));
+    animation: burningPulse 4s infinite alternate;
+}
+
+@keyframes burningPulse {
+    0% { transform: scale(1); filter: drop-shadow(0 0 15px #ff6600) brightness(0.9); }
+    100% { transform: scale(1.05); filter: drop-shadow(0 0 40px #ffbf00) brightness(1.2); }
+}
+
+/* --- TOP BAR --- */
+.top-bar {
+    width: 100%;
+    height: 65px;
+    background-color: rgba(5, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0; left: 0; z-index: 1000;
+    border-bottom: 2px solid var(--accent-radahn);
+}
+
+.nav-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 40px;
+    align-items: center;
+}
+
+.logo-group { display: flex; align-items: center; gap: 15px; }
+.nav-logo { height: 45px; width: auto; filter: drop-shadow(0 0 8px var(--accent-radahn)); }
+.nav-title { font-family: 'Mantinia'; color: #fff; letter-spacing: 3px; font-size: 1.3rem; }
+
+/* --- TOP BAR NAVIGATION --- */
+.nav-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 'LibreBasker';
+}
+
+.nav-links a {
+    font-family: 'Mantinia', serif; 
+    text-decoration: none;
+    color: #edd1ff;
+    margin-left: 25px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.login-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid var(--accent-radahn);
+    padding: 8px 20px;
+    font-family: 'Mantinia', serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.login-btn:hover {
+    background-color: var(--accent-radahn);
+    color: #000;
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+.column-text p strong {
+    color: var(--accent-radahn);
+    font-weight: normal;
+}
+
+.nav-links { margin-left: auto; padding-right: 40px; }
+.nav-links a {
+    text-decoration: none;
+    color: #ead1ff;
+    margin-left: 25px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--accent-radahn); }
+
+/* --- THE SECTION DIVIDER --- */
+.section-divider {
+    height: 1px;
+    width: 60%;
+    max-width: 800px;
+    margin: 130px auto; 
+    background: linear-gradient(to right, transparent, rgba(153, 0, 255, 0.6), transparent);
+    position: relative;
+}
+
+.section-divider::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 10px; height: 10px;
+    background-color: #9000ff;
+    box-shadow: 0 0 15px #9000ff;
+}
+
+.shard-info {
+    max-width: 800px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(44, 0, 92, 0.641);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    font-family: 'Cormorant Garamond', 'Georgia', serif;
+}
